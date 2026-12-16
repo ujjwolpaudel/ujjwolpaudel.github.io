@@ -19,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -32,14 +32,11 @@
     --accent:#1f3b57;
     --accent-soft:#34597d;
     --journal:#990033;
-    --tag-ink:#413f39;
-    --pres-blue:#4a8ac9;
 
-    --serif:'Newsreader', Georgia, 'Times New Roman', serif;
-    --mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --serif:'Crimson Pro', Georgia, 'Times New Roman', serif;
 
     --maxw:44rem;
-    --gutter:5.25rem;
+    --gutter:6rem;
   }
 
   *,*::before,*::after{box-sizing:border-box}
@@ -51,7 +48,7 @@
     background:var(--paper);
     color:var(--ink);
     font-family:var(--serif);
-    font-size:clamp(.98rem, .95rem + .12vw, 1.03rem);
+    font-size:clamp(1.06rem, 1rem + .2vw, 1.13rem);
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
@@ -88,13 +85,10 @@
     padding:.75rem clamp(1.25rem, 5vw, 2rem);
     display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
   }
-  .brand{ font-size:1rem; font-weight:500; color:var(--ink); text-decoration:none; letter-spacing:.01em; }
+  .brand{ font-size:1.05rem; font-weight:500; color:var(--ink); text-decoration:none; letter-spacing:.01em; }
   .brand:hover{ color:var(--ink); }
   .nav-links{ display:flex; gap:1.2rem; }
-  .nav-links a{
-    font-family:var(--mono); font-size:.7rem; letter-spacing:.13em; text-transform:uppercase;
-    color:var(--label); text-decoration:none;
-  }
+  .nav-links a{ font-size:1rem; color:var(--ink-soft); text-decoration:none; }
   .nav-links a:hover{ color:var(--accent); }
 
   /* ---------- Hero ---------- */
@@ -118,10 +112,14 @@
   .role a{ color:var(--ink-soft); text-decoration-color:var(--rule); }
   .role a:hover{ color:var(--accent); text-decoration-color:var(--accent); }
   .intro{ margin:0 0 .7rem; max-width:34rem; }
-  .social{ display:flex; flex-wrap:wrap; gap:.2rem .8rem; align-items:baseline; }
-  .social a{ color:var(--ink-soft); text-decoration:none; font-size:.95rem; }
-  .social a:hover{ color:var(--accent); text-decoration:underline; text-decoration-color:var(--accent); }
-  .social .sep{ color:var(--ink-faint); }
+  .social{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.2rem; }
+  .social a{
+    display:inline-block; padding:.22rem .75rem;
+    background:#fff; color:#3a3934; font-size:.95rem; text-decoration:none;
+    border:1px solid #8a8880; border-radius:3px;
+    transition:border-color .18s ease, color .18s ease;
+  }
+  .social a:hover{ color:var(--ink); border-color:var(--ink); text-decoration:none; }
 
   @media (max-width:560px){
     .hero{ grid-template-columns:1fr; gap:1rem; padding-top:1.8rem; }
@@ -131,17 +129,15 @@
 
   /* ---------- Sections ---------- */
   section{ scroll-margin-top:4rem; padding:1.6rem 0; }
-  .eyebrow{
-    display:flex; align-items:center; gap:1rem;
-    margin:0 0 1.1rem;
-    font-family:var(--mono); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;
-    font-weight:400; color:var(--label);
+  .section-title{
+    margin:0 0 .9rem; padding-bottom:.3rem;
+    font-size:1.45rem; font-weight:600; line-height:1.2; color:var(--ink);
+    border-bottom:1px solid var(--rule);
   }
-  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--rule); }
 
   .subhead{
-    font-family:var(--serif); font-size:1.08rem; font-weight:600; color:var(--ink);
-    letter-spacing:.005em; margin:0 0 .35rem;
+    font-size:1.15rem; font-weight:600; color:var(--ink);
+    margin:0 0 .2rem;
   }
   .group{ scroll-margin-top:4rem; }
   .group + .group{ margin-top:1.7rem; }
@@ -153,33 +149,29 @@
     border-top:1px solid var(--rule);
   }
   .group .entry:first-of-type{ border-top:none; }
-  .tag{
-    font-family:var(--mono); font-size:.66rem; letter-spacing:.07em;
-    line-height:1.35; color:var(--tag-ink); padding-top:.26rem;
-    text-transform:uppercase;
-  }
-  .tag.year{ letter-spacing:.04em; }
-  .tag.wip{ color:var(--ink-faint); }
+  .tag{ font-size:.92rem; line-height:1.4; color:#2a2925; padding-top:.08rem; }
+  .tag.wip{ color:#2a2925; }
   .entry-body{ min-width:0; }
-  .title{ font-size:1rem; font-weight:500; line-height:1.38; margin:0; color:var(--ink); }
+  .title{ font-size:1.05rem; font-weight:500; line-height:1.38; margin:0; color:var(--ink); }
   .title a{ color:var(--ink); text-decoration-color:var(--rule); }
   .title a:hover{ color:var(--accent); text-decoration-color:var(--accent); }
-  .meta{ margin:.1rem 0 0; color:var(--ink-soft); font-size:.88rem; line-height:1.45; }
+  .meta{ margin:.05rem 0 0; color:var(--ink-soft); font-size:.95rem; line-height:1.45; }
   .meta em{ font-style:italic; color:var(--journal); }
   .meta .dot{ color:var(--ink-faint); margin:0 .35rem; }
-  .award{ margin:.2rem 0 0; color:var(--accent); font-size:.86rem; }
-  .award::before{ content:"\25C6"; font-size:.58rem; vertical-align:1.5px; margin-right:.4rem; }
+  .award{ margin:.15rem 0 0; color:var(--accent); font-size:.95rem; }
   .award .sep{ color:var(--ink-faint); font-size:.78rem; margin:0 .4rem; user-select:none; }
 
   /* in-progress list inside one entry */
-  .wip-list{ list-style:none; margin:0; padding:0; }
-  .wip-list li{ font-size:.95rem; line-height:1.4; }
+  .wip-list{ list-style:disc; margin:0; padding-left:1.1rem; }
+  .wip-list li::marker{ color:#2a2925; }
+  .wip-list li{ font-size:1.02rem; line-height:1.4; }
   .wip-list li + li{ margin-top:.3rem; }
-  .wip-list .with{ color:var(--ink-soft); font-size:.86rem; }
+  .wip-list .with{ color:var(--ink-soft); font-size:.95rem; }
+  .wip-list .presented{ margin-top:.05rem; }
 
   /* photo toggle */
   .toggle{
-    font-family:var(--serif); font-size:.86rem; color:var(--ink-soft);
+    font-family:var(--serif); font-size:.95rem; color:var(--ink-soft);
     background:none; border:none; padding:0; cursor:pointer;
     text-decoration:none; transition:color .18s ease;
   }
@@ -197,27 +189,20 @@
   .panel-inner{ overflow:hidden; }
   .shot{ margin:.6rem 0 .15rem; max-width:22rem; }
   .shot img{ display:block; width:100%; height:auto; border-radius:3px; border:1px solid var(--rule); }
-  .shot figcaption{
-    margin:.4rem 0 0;
-    font-family:var(--mono); font-size:.64rem; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--ink-faint);
-  }
+  .shot figcaption{ margin:.35rem 0 0; font-size:.88rem; font-style:italic; color:var(--label); }
 
   /* per-paper presentations / dashboard */
-  .presented{ margin:.3rem 0 0; color:var(--label); font-size:.8rem; line-height:1.5; }
+  .presented{ margin:.2rem 0 0; color:var(--label); font-size:.9rem; line-height:1.45; }
   .presented a{ color:var(--label); text-decoration-color:var(--rule); }
   .presented a:hover{ color:var(--accent); text-decoration-color:var(--accent); }
-  .pres-label{
-    font-family:var(--mono); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--pres-blue); margin-right:.5rem;
-  }
+  .pres-label{ color:#2f5d3a; font-weight:500; margin-right:.3rem; }
 
   /* ---------- Teaching / education: compact rows ---------- */
   .rows .entry{ padding:.45rem 0; }
-  .line{ margin:0; font-size:.97rem; }
+  .line{ margin:0; font-size:1.03rem; }
   .line a{ color:var(--ink); text-decoration-color:var(--rule); }
   .line a:hover{ color:var(--accent); text-decoration-color:var(--accent); }
-  .line .sub{ color:var(--ink-soft); font-size:.88rem; }
+  .line .sub{ color:var(--ink-soft); font-size:.95rem; }
   .line .sub a{ color:var(--ink-soft); }
 
   @media (max-width:560px){
@@ -237,7 +222,7 @@
     max-width:var(--maxw); margin:0 auto;
     padding:0 clamp(1.25rem, 5vw, 2rem);
     display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem;
-    font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; color:var(--ink-faint);
+    font-size:.92rem; color:var(--ink-faint);
   }
   .foot-inner a{ color:var(--label); text-decoration:none; }
   .foot-inner a:hover{ color:var(--accent); }
@@ -279,8 +264,8 @@
       <p class="intro reveal" style="--i:3">Interests: industrial organization economics, operations management.</p>
       <p class="intro reveal" style="--i:4">TTU PhD students can sign up for a meeting <a href="https://calendly.com/upaudel-ttu/25min" target="_blank" rel="noopener">with this link</a>.</p>
       <div class="social reveal" style="--i:5" aria-label="Profiles">
-        <a href="mailto:upaudel@ttu.edu">Email</a><span class="sep" aria-hidden="true">/</span>
-        <a href="https://scholar.google.com/citations?user=IEkzdoUAAAAJ&hl=en&authuser=1" target="_blank" rel="noopener">Google Scholar</a><span class="sep" aria-hidden="true">/</span>
+        <a href="mailto:upaudel@ttu.edu">Email</a>
+        <a href="https://scholar.google.com/citations?user=IEkzdoUAAAAJ&hl=en&authuser=1" target="_blank" rel="noopener">Google Scholar</a>
         <a href="https://www.linkedin.com/in/ujjwol-paudel-62589b12b" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
@@ -288,27 +273,27 @@
 
   <!-- ===================== SELECTED PAPERS ===================== -->
   <section id="research">
-    <h2 class="eyebrow">Selected Papers</h2>
+    <h2 class="section-title">Selected Papers</h2>
 
     <!-- ---------- Topic 1: Retail Operations Management ---------- -->
     <div class="group" id="retail">
       <h3 class="subhead">Retail Operations Management</h3>
 
       <div class="entry">
-        <div class="tag">Under Review</div>
+        <div class="tag">Under review</div>
         <div class="entry-body">
           <p class="title">Store Format and Return to Labor in Food Retailing</p>
           <p class="meta">with Timothy J. Richards and Elliot Rabinovich<span class="dot">&middot;</span>Under review, <em>Manufacturing &amp; Service Operations Management</em></p>
-          <p class="presented"><span class="pres-label">Presentations</span>ASU 2024 &middot; PhD EVS 2024 &middot; AEA-ASSA 2025 &middot; Cornerstone Research 2025 &middot; POMS Annual Conference 2026</p>
+          <p class="presented"><span class="pres-label">Presentations:</span>ASU 2024 &middot; PhD EVS 2024 &middot; AEA-ASSA 2025 &middot; Cornerstone Research 2025 &middot; POMS Annual Conference 2026</p>
         </div>
       </div>
 
       <div class="entry">
-        <div class="tag">Under Review</div>
+        <div class="tag">Under review</div>
         <div class="entry-body">
           <p class="title">Distribution Channel and Vertical Bargaining</p>
           <p class="meta">with Lina Wang, Timothy J. Richards, and Elliot Rabinovich<span class="dot">&middot;</span>Reject &amp; resubmit, <em>Manufacturing &amp; Service Operations Management</em></p>
-          <p class="presented"><span class="pres-label">Presentations</span>POMS College of SCM 2025 &middot; Decision Sciences Institute 2025 &middot; ASU 2026 &middot; Texas Tech University 2026 &middot; University of Minnesota 2026 &middot; POMS Annual Conference 2026 &middot; AAEA 2026 &middot; MSOM Conference 2026 (Poster)</p>
+          <p class="presented"><span class="pres-label">Presentations:</span>POMS College of SCM 2025 &middot; Decision Sciences Institute 2025 &middot; ASU 2026 &middot; Texas Tech University 2026 &middot; University of Minnesota 2026 &middot; POMS Annual Conference 2026 &middot; AAEA 2026 &middot; MSOM Conference 2026 (Poster)</p>
         </div>
       </div>
 
@@ -321,13 +306,13 @@
       </div>
 
       <div class="entry">
-        <div class="tag wip">In Progress</div>
+        <div class="tag wip">In progress</div>
         <div class="entry-body">
           <ul class="wip-list">
            <li>Mergers, Assortment, and Pricing in Retail Operations <span class="with">&middot; with Stanley Lim</span>
-              <p class="presented"><span class="pres-label">Presentations</span>POMS Annual Conference 2027</p></li>
+              <p class="presented"><span class="pres-label">Presentations:</span>POMS Annual Conference 2027</p></li>
             <li>Private Label Expansion and Firm Markups in Retail Operations <span class="with">&middot; with Raj Neupane (PhD Student)</span>
-              <p class="presented"><span class="pres-label">Presentations</span>POMS Annual Conference 2027</p></li>
+              <p class="presented"><span class="pres-label">Presentations:</span>POMS Annual Conference 2027</p></li>
             <li>Supply Shocks and Resilience of Product Fulfillment</li>
           </ul>
         </div>
@@ -339,11 +324,11 @@
       <h3 class="subhead">Platform Economics</h3>
 
        <div class="entry">
-        <div class="tag">Under Review</div>
+        <div class="tag">Under review</div>
         <div class="entry-body">
           <p class="title">Compensation Design and Labor Dynamics in Platform Logistics</p>
           <p class="meta">with Stanley Lim<span class="dot">&middot;</span>Under review, <em>Manufacturing &amp; Service Operations Management</em></p>
-          <p class="presented"><span class="pres-label">Presentations</span>INFORMS Annual Meeting 2026 &middot; POMS Annual Conference 2027</p>
+          <p class="presented"><span class="pres-label">Presentations:</span>INFORMS Annual Meeting 2026 &middot; POMS Annual Conference 2027</p>
         </div>
       </div>
 
@@ -352,12 +337,12 @@
         <div class="entry-body">
           <p class="title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5454114" target="_blank" rel="noopener">Cross-Platform Merger Effects</a></p>
           <p class="meta">with Timothy J. Richards<span class="dot">&middot;</span>Revise &amp; resubmit, <em>Journal of Economics &amp; Management Strategy</em></p>
-          <p class="presented"><span class="pres-label">Presentations</span>INFORMS Marketing Science 2023 &middot; AAEA 2023</p>
+          <p class="presented"><span class="pres-label">Presentations:</span>INFORMS Marketing Science 2023 &middot; AAEA 2023</p>
         </div>
       </div>
 
       <div class="entry">
-        <div class="tag wip">In Progress</div>
+        <div class="tag wip">In progress</div>
         <div class="entry-body">
           <ul class="wip-list">
             <li>Fulfiller-Aware Platform Design</li>
@@ -371,7 +356,7 @@
       <h3 class="subhead">Role of Labor in Food Supply Chains</h3>
 
       <div class="entry">
-        <div class="tag">Under Review</div>
+        <div class="tag">Under review</div>
         <div class="entry-body">
           <p class="title">Labor Market Diversion Ratios and Downward Wage Pressure</p>
           <p class="meta">with Timothy J. Richards and Stephen F. Hamilton<span class="dot">&middot;</span>Under review, <em>American Journal of Agricultural Economics</em></p>
@@ -383,8 +368,8 @@
         <div class="entry-body">
           <p class="title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5278424" target="_blank" rel="noopener">Minimum Wages and Pass-through to Consumer Prices</a></p>
           <p class="meta">Revised &amp; resubmitted, <em>Canadian Journal of Agricultural Economics</em></p>
-          <p class="presented"><span class="pres-label">Presentations</span>Arizona State University 2023 &middot; POMS Annual Conference 2026 &middot; <a href="https://ujjwolpaudel.github.io/assets/MW_PT_Slides.pdf" target="_blank" rel="noopener">AAEA 2026</a></p>
-          <p class="presented"><span class="pres-label">Dashboard</span><a href="https://ujjwolpaudel.github.io/dashboard/minimum-wage/" target="_blank" rel="noopener">U.S. Minimum Wage Policy</a></p>
+          <p class="presented"><span class="pres-label">Presentations:</span>Arizona State University 2023 &middot; POMS Annual Conference 2026 &middot; <a href="https://ujjwolpaudel.github.io/assets/MW_PT_Slides.pdf" target="_blank" rel="noopener">AAEA 2026</a></p>
+          <p class="presented"><span class="pres-label">Dashboard:</span><a href="https://ujjwolpaudel.github.io/dashboard/minimum-wage/" target="_blank" rel="noopener">U.S. Minimum Wage Policy</a></p>
         </div>
       </div>
 
@@ -401,9 +386,9 @@
         <div class="entry-body">
           <p class="title"><a href="https://ujjwolpaudel.github.io/assets/Paudel-Richards-AEPP-2025.pdf" target="_blank" rel="noopener">Farmworker Bargaining in US Agricultural Labor Markets</a></p>
           <p class="meta">with Timothy J. Richards<span class="dot">&middot;</span><em>Applied Economic Perspectives and Policy</em>, 2025</p>
-          <p class="award">2026 AEPP Outstanding Article Award<span class="sep" aria-hidden="true">&middot;</span><button class="toggle" aria-expanded="false" aria-controls="pic-1">A Photo</button></p>
+          <p class="award">2026 AEPP Outstanding Article Award<span class="sep" aria-hidden="true">&middot;</span><button class="toggle" aria-expanded="false" aria-controls="pic-1">Photo</button></p>
           <div class="panel" id="pic-1"><div class="panel-inner"><figure class="shot"><img src="https://ujjwolpaudel.github.io/images/aepp_award.JPG" alt="Ujjwol Paudel accepting the 2026 AEPP Outstanding Article Award" loading="lazy" decoding="async"><figcaption>2026 AEPP Outstanding Article Award</figcaption></figure></div></div>
-          <p class="presented"><span class="pres-label">Presentations</span><a href="https://ujjwolpaudel.github.io/assets/AgLabor_ETHZ_2024.pdf" target="_blank" rel="noopener">ETH Z&uuml;rich 2024</a> &middot; AAEA 2024</p>
+          <p class="presented"><span class="pres-label">Presentations:</span><a href="https://ujjwolpaudel.github.io/assets/AgLabor_ETHZ_2024.pdf" target="_blank" rel="noopener">ETH Z&uuml;rich 2024</a> &middot; AAEA 2024</p>
         </div>
       </div>
 
@@ -412,7 +397,7 @@
         <div class="entry-body">
           <p class="title"><a href="https://ujjwolpaudel.github.io/assets/Richards-Paudel-AJAE-2025.pdf" target="_blank" rel="noopener">Minimum Wages and Pass-Through</a></p>
           <p class="meta">with Timothy J. Richards<span class="dot">&middot;</span><em>American Journal of Agricultural Economics</em>, Lead Article, 2025</p>
-          <p class="presented"><span class="pres-label">Presentations</span><a href="https://ujjwolpaudel.github.io/assets/MinWage_EARIE_2024.pdf" target="_blank" rel="noopener">EARIE 2024</a> &middot; AAEA 2024</p>
+          <p class="presented"><span class="pres-label">Presentations:</span><a href="https://ujjwolpaudel.github.io/assets/MinWage_EARIE_2024.pdf" target="_blank" rel="noopener">EARIE 2024</a> &middot; AAEA 2024</p>
         </div>
       </div>
     </div>
@@ -420,7 +405,7 @@
 
   <!-- ===================== TEACHING ===================== -->
   <section id="teaching">
-    <h2 class="eyebrow">Teaching</h2>
+    <h2 class="section-title">Teaching</h2>
     <div class="group rows">
       <div class="entry">
         <div class="tag">Fall 2026</div>
@@ -439,7 +424,7 @@
 
   <!-- ===================== EDUCATION ===================== -->
   <section id="education">
-    <h2 class="eyebrow">Education</h2>
+    <h2 class="section-title">Education</h2>
     <div class="group rows">
       <div class="entry">
         <div class="tag">PhD</div>
